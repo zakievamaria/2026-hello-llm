@@ -63,7 +63,7 @@ class RawDataPreprocessor(AbstractRawDataPreprocessor):
         dataset = self._raw_data[['question', 'context', 'answers']]
         dataset.rename(columns={'answers': ColumnNames.TARGET.value}, inplace=True)
 
-        dataset['target'] = dataset['target'].apply(lambda x: x.get('text')[0])
+        dataset[ColumnNames.TARGET.value] = dataset[ColumnNames.TARGET.value].apply(lambda x: x.get('text')[0])
 
         self._data = dataset
 
@@ -101,7 +101,7 @@ class TaskDataset(Dataset):
         Returns:
             tuple[str, ...]: The item to be received
         """
-        return list(self._data.itertuples(index=False, name=None))[index]
+        return tuple(self._data.iloc[index].to_list())
 
     @property
     def data(self) -> DataFrame:
