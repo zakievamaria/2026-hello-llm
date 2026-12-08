@@ -24,9 +24,11 @@ def main() -> None:
     importer.obtain()
 
     preprocessor = RawDataPreprocessor(importer.raw_data)
+    preprocessor.analyze()
     preprocessor.transform()
 
-    dataset = TaskDataset(preprocessor.data.iloc[: 100])
+    dataset = TaskDataset(preprocessor.data)
+    print(len(dataset))
 
     pipeline = LLMPipeline(
         settings.parameters.model,
